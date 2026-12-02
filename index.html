@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkBuddy 客户培训手册 · 从入门到进阶</title>
+<style>
+  :root{
+    --green:#0aa47c;
+    --green-dark:#077a5c;
+    --green-light:#e7f7f1;
+    --ink:#111417;
+    --ink-soft:#5f6b66;
+    --bg:#ffffff;
+    --card:#ffffff;
+    --line:#e9eeeb;
+    --amber:#b45309;
+    --amber-bg:#fef3c7;
+    --blue:#1d4ed8;
+    --blue-bg:#e8effd;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(17,26,22,.04),0 6px 20px rgba(17,26,22,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.75;font-size:16px}
+
+  /* ===== 顶部导航 ===== */
+  header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;white-space:nowrap}
+  .logo .dot{width:30px;height:30px;border-radius:9px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 2px 8px rgba(10,164,124,.35)}
+  nav.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;flex:1}
+  nav.tabs a{flex-shrink:0;padding:7px 14px;border-radius:8px;text-decoration:none;color:var(--ink);font-size:14.5px;font-weight:600;transition:.2s;position:relative}
+  nav.tabs a:hover{color:var(--green)}
+  nav.tabs a.active{color:var(--green)}
+  nav.tabs a.active::after{content:"";position:absolute;left:14px;right:14px;bottom:1px;height:3px;border-radius:3px;background:var(--green)}
+  .legend{font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+  .legend b{color:var(--amber)}
+
+  /* ===== 版式 ===== */
+  main{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+  section{margin-bottom:64px;scroll-margin-top:90px}
+  .hero{position:relative;background:#fff;border-radius:24px;color:var(--ink);padding:72px 36px 84px;margin-bottom:56px;text-align:center;overflow:hidden;border:1px solid var(--line)}
+  .hero::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-45%;height:110%;background:
+    radial-gradient(42% 55% at 28% 70%,rgba(26,190,140,.20),transparent 70%),
+    radial-gradient(42% 55% at 72% 70%,rgba(26,190,140,.16),transparent 70%),
+    radial-gradient(30% 42% at 50% 78%,rgba(26,190,140,.14),transparent 70%);
+    filter:blur(6px);pointer-events:none}
+  .hero>*{position:relative;z-index:1}
+  .hero h1{font-size:52px;margin-bottom:18px;font-weight:800;letter-spacing:1px;color:#0c1210}
+  .hero p{color:var(--ink-soft);font-size:16.5px;max-width:640px;margin:0 auto 30px}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px}
+  .hero .cta a{display:inline-block;background:#111417;color:#fff;text-decoration:none;padding:13px 30px;border-radius:999px;font-size:15px;font-weight:600;transition:.2s}
+  .hero .cta a:hover{background:#2a3138;transform:translateY(-1px)}
+  .hero .cta a.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .hero .cta a.ghost:hover{border-color:var(--green);color:var(--green)}
+  .hero .chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .hero .chips span{background:rgba(255,255,255,.8);border:1px solid #cdeee1;color:var(--green-dark);padding:5px 16px;border-radius:999px;font-size:13.5px;font-weight:600}
+
+  h2.sec{font-size:28px;margin-bottom:6px;display:flex;align-items:center;gap:14px;font-weight:800;letter-spacing:.5px}
+  h2.sec .num{width:40px;height:40px;border-radius:12px;background:var(--green-light);color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;font-weight:800}
+  .sec-sub{color:var(--ink-soft);font-size:15px;margin-bottom:26px;margin-left:50px}
+  h3{font-size:19px;margin:30px 0 12px;color:var(--green-dark)}
+  h4{font-size:16px;margin:18px 0 8px}
+  p{margin-bottom:10px}
+  ul,ol{margin:0 0 12px 1.4em}
+  li{margin-bottom:6px}
+  b,strong{color:var(--ink)}
+  code{background:#eef2f0;padding:2px 7px;border-radius:6px;font-size:13.5px;font-family:"SF Mono",Menlo,Consolas,monospace;color:#0f5132}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+
+  /* 体验图标：点击拉起客户端 */
+  .demo{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--green-light);color:var(--green-dark);border:1px solid #bfe7d8;cursor:pointer;transition:.15s;user-select:none;vertical-align:middle;margin-left:8px;flex-shrink:0}
+  .demo:hover{background:var(--green);color:#fff;border-color:var(--green);transform:translateY(-1px);box-shadow:0 3px 10px rgba(10,164,124,.3)}
+  .demo:active{transform:translateY(0);box-shadow:none}
+  .demo svg{display:block}
+
+  /* Toast 提示 */
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);background:#1f2933;color:#fff;padding:12px 22px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:999;max-width:88vw;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .tag{display:inline-block;background:var(--green-light);color:var(--green-dark);font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;margin-right:6px;vertical-align:middle}
+  .tip{background:var(--green-light);border-left:4px solid var(--green);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;font-size:14.5px}
+  .warn{background:var(--amber-bg);border-left:4px solid var(--amber);border-radius:0 10px 10px 0;padding:12px 16px;margin:12px 0;font-size:14.5px}
+
+  /* 表格 */
+  .tbl{width:100%;border-collapse:collapse;font-size:14.5px;margin:12px 0;background:var(--card);border-radius:10px;overflow:hidden}
+  .tbl th{background:var(--green-light);color:var(--green-dark);text-align:left;padding:10px 14px;font-weight:700}
+  .tbl td{border-bottom:1px solid var(--line);padding:10px 14px;vertical-align:top}
+  .tbl tr:last-child td{border-bottom:none}
+  .scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+  /* 提示词卡片 */
+  .prompt{background:#f4faf7;border:1px dashed #9fd8bf;border-radius:10px;padding:12px 16px;margin:8px 0;font-size:14px;color:#14532d}
+  .prompt .lbl{font-weight:700;color:var(--green-dark);margin-right:6px}
+  .prompt.bad{background:#fdf2f2;border-color:#f2b8b8;color:#8c2f2f}
+  .prompt.bad .lbl{color:#b91c1c}
+
+  /* 提示词模板卡：标题加粗 + 逐行提示词 + 一键复制 */
+  .pcard{background:#f4faf7;border:1px dashed #9fd8bf;border-radius:12px;padding:14px 18px;margin:12px 0}
+  .ptitle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;color:var(--green-dark);font-size:14.5px;margin-bottom:2px}
+  .pline{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1px dashed #d7efe2;font-size:14px;color:#14532d;line-height:1.7}
+  .pcard .pline:first-of-type{border-top:none}
+  .pline .txt{flex:1;min-width:0}
+  .pline .txt b{color:var(--green-dark)}
+  .copy{flex-shrink:0;border:1px solid #bfe7d8;background:#fff;color:var(--green-dark);font-size:12px;padding:3px 12px;border-radius:999px;cursor:pointer;transition:.15s;font-weight:600;white-space:nowrap;margin-top:2px}
+  .copy:hover{background:var(--green);color:#fff;border-color:var(--green)}
+  .copy:active{transform:scale(.95)}
+  .copy.done{background:var(--green);color:#fff;border-color:var(--green)}
+
+  /* 实战案例 */
+  .case{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:20px;box-shadow:var(--shadow);overflow:hidden}
+  .case-head{background:var(--green-light);padding:16px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .case-head h4{margin:0;font-size:17px;color:var(--green-dark)}
+  .case-body{padding:18px 22px}
+  .case-body h5{font-size:14.5px;color:var(--green-dark);margin:14px 0 6px;text-transform:letter-spacing}
+  .case-body h5:first-child{margin-top:0}
+  .steps{counter-reset:st;list-style:none;margin-left:0}
+  .steps li{counter-increment:st;position:relative;padding-left:34px;margin-bottom:8px}
+  .steps li::before{content:counter(st);position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;font-weight:700}
+
+  /* FAQ */
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+  summary{cursor:pointer;padding:14px 20px;font-weight:600;font-size:15.5px;list-style:none;display:flex;align-items:flex-start;gap:10px}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"+";flex-shrink:0;width:24px;height:24px;border-radius:8px;background:var(--green-light);color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-weight:800;transition:.2s}
+  details[open] summary::before{content:"−"}
+  details .ans{padding:0 20px 16px 54px;color:var(--ink-soft);font-size:14.5px}
+  details .ans b{color:var(--ink)}
+  details .ans ol,details .ans ul{margin-left:1.2em}
+
+  footer{position:relative;border:none;margin-top:60px;padding:56px 20px;text-align:center;color:var(--ink-soft);font-size:13px;background:linear-gradient(180deg,#ffffff,#eafaf3);border-radius:24px 24px 0 0;overflow:hidden}
+  footer b{color:var(--green-dark)}
+
+  @media (max-width:760px){
+    .grid2,.grid3{grid-template-columns:1fr}
+    .hero{padding:48px 22px 60px}
+    .hero h1{font-size:34px}
+    h2.sec{font-size:22px}
+    .sec-sub{margin-left:0}
+    main{padding:24px 16px 60px}
+    .card{padding:18px 16px}
+    .legend{display:none}
+    details .ans{padding-left:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="logo"><span class="dot">WB</span>WorkBuddy 客户培训手册</div>
+    <nav class="tabs">
+      <a href="#basic" class="active">① 基础篇</a>
+      <a href="#advanced">② 进阶篇</a>
+      <a href="#practice">③ 实战篇</a>
+      <a href="#faq">④ 常见问题</a>
+    </nav>
+    <div class="legend"><b>▶</b> 点击图标，一键直达 WorkBuddy 对应页面</div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<div class="hero">
+  <h1>WorkBuddy 客户培训手册</h1>
+  <p>腾讯出品的全场景 AI 工作台：说出需求、开始执行任务、交付完整成果。本手册覆盖基础操作、进阶能力、实战案例与常见问题，适合培训讲解与自学——边读边试。</p>
+  <div class="cta">
+    <a href="#basic">开始学习</a>
+    <a href="#practice" class="ghost">直达实战案例</a>
+  </div>
+  <div class="chips">
+    <span>基础篇 · 界面与功能逐项讲解</span>
+    <span>进阶篇 · Skill / MCP / 专家 / 自动化</span>
+    <span>实战篇 · 8 个上手案例</span>
+    <span>FAQ · 18 个高频问题</span>
+  </div>
+</div>
+
+<!-- ================================================================ -->
+<!-- ① 基础篇 -->
+<!-- ================================================================ -->
+<section id="basic">
+  <h2 class="sec"><span class="num">1</span>基础篇 · 界面与核心功能</h2>
+  <p class="sec-sub">按「左侧导航栏 → 中部对话区 → 右侧结果区」的动线逐项讲解。带 ▶ 图标的条目都可以在 WorkBuddy 客户端中体验：点击图标即可拉起客户端，边读边试。</p>
+
+  <!-- 认识 WorkBuddy -->
+  <div class="card">
+    <h3>0. 先说清楚：WorkBuddy 和普通 AI 对话有什么区别</h3>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>传统 AI 对话</th><th>WorkBuddy</th></tr>
+      <tr><td>只能对话、提供建议，排版整理靠人工</td><td>能实际执行任务，直接生成可下载的成品文件</td></tr>
+      <tr><td>文件需要手动复制粘贴再处理</td><td>获得授权后自动操作本地文件（批量整理、修改等）</td></tr>
+      <tr><td>复杂任务只能逐步手动拆解、逐段追问</td><td>多步骤复杂任务一次交付完整结果，可多任务并行</td></tr>
+      <tr><td>输出一段文字回复</td><td>输出可验收的结果：文档 / 表格 / PPT / 代码等</td></tr>
+    </table></div>
+    <div class="tip">💡 一句话总结：「WorkBuddy 不止回答问题，而是把任务执行完毕，交付可直接使用的成品文件。」</div>
+  </div>
+
+  <!-- 左侧导航栏 -->
+  <div class="card">
+    <h3>1. 左侧导航栏 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h3>
+    <p>左侧导航栏把新建任务、历史任务和各功能入口集中在一列。入口顺序可以自定义：把常用的留在一级菜单、不常用的收进「更多」。</p>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th style="width:130px">入口</th><th>功能说明</th></tr>
+      <tr><td><b>新建任务</b><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></td><td>创建新任务，进入本地 AI 工作台。输入框支持自然语言描述、语音输入、拖拽上传文件、粘贴截图</td></tr>
+      <tr><td><b>助理</b></td><td>云端助理，可远程接任务、推送消息（移动端远程控制用，电脑端日常不建议把助理当工作空间）</td></tr>
+      <tr><td><b>项目</b><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></td><td>按项目组织任务空间与团队协作：<br>① <b>项目任务</b>——在项目中创建的会话，一个任务对应一个独立的工作空间；历史任务只有自己可见<br>② <b>成员协作</b>——团队成员可手动上传内容到项目<br>③ <b>项目资产</b>——每个项目都有独立的资料库，可把产物保存进资料库；资料库内容会以 RAG 形式自动注入任务上下文，AI 干活时自动带上项目背景</td></tr>
+      <tr><td><b>专家·技能·连接器</b></td><td>调用专家、安装技能、连接外部服务（详见进阶篇）</td></tr>
+      <tr><td><b>定时任务</b><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></td><td>配置自动化任务，让 WorkBuddy 按计划自动执行周期性工作（详见进阶篇与实战篇）</td></tr>
+      <tr><td><b>资料库</b><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></td><td>文档、表格、网页等资料的统一管理；建知识库、存提示词、团队共享都靠它</td></tr>
+      <tr><td><b>发现</b><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></td><td>聚合「腾讯文档、乐享知识库、<b>灵感</b>」等入口。<b>灵感是预装好的「场景模板库」</b>：选一个场景卡片，自动填写好 Prompt、自动加载关联的 Skill、自动配置对应的专家，新手零门槛起步</td></tr>
+      <tr><td><b>更多</b></td><td>收纳低频入口：我的邮箱、腾讯文档、ima 知识库、乐享知识库、灵感等</td></tr>
+    </table></div>
+
+    <h4>1.1 任务列表 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h4>
+    <ul>
+      <li><b>历史任务按时间排列</b>，随时可以打开继续追问</li>
+      <li><b>右键操作</b>：重命名、归档，把不活跃的任务收起来</li>
+      <li><b>分组</b>：按项目或主题给任务分组，列表不乱</li>
+    </ul>
+
+    <h4>1.2 设置 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h4>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th style="width:180px">设置项</th><th>说明</th></tr>
+      <tr><td>存储空间</td><td>查看和管理本地工作目录占用</td></tr>
+      <tr><td>技能自动更新</td><td>已安装的 Skill 保持自动更新，跟随版本改进</td></tr>
+      <tr><td>运行时防止系统休眠</td><td>长任务执行中防止电脑睡眠中断（跑批、生成大文件前建议确认开启）</td></tr>
+      <tr><td>记忆与进化</td><td>管理 WorkBuddy 对你的记忆与个性化偏好（详见进阶篇「记忆系统」）</td></tr>
+      <tr><td>系统权限</td><td>文件读取、通知等系统级授权入口</td></tr>
+      <tr><td>安全中心</td><td><b>沙箱安全</b>（AI 操作在沙箱内运行）、<b>敏感保护</b>（敏感信息不外泄）、<b>删除保护</b>（删除前列出清单确认，防误删）</td></tr>
+    </table></div>
+  </div>
+
+  <!-- 中部对话区 -->
+  <div class="card">
+    <h3>2. 中部对话区——交互的核心空间 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h3>
+
+    <h4>2.1 输入框</h4>
+    <ul>
+      <li><b>场景卡片</b>：按场景（日常办公 / 代码开发 / 设计创意）提供提示词模板，悬停可预览灰字文案，点击才真正填入</li>
+      <li><b>常用快捷键</b>：<code>@</code> 唤起文件、资料、连接器等引用；<code>/</code> 唤起技能与指令</li>
+      <li><b>＋号添加</b>：上传文件 / 图片；支持拖拽、<code>Ctrl/Cmd + V</code> 粘贴剪贴板截图</li>
+      <li><b>工作模式</b>：自主工作（AI 直接干活）/ 快速问答（只聊不动文件，见 4.2）</li>
+      <li><b>连接器</b>：任务中快速接入外部服务（腾讯文档、企业微信、邮箱等）</li>
+      <li><b>语音输入</b>：点麦克风口述需求，实时转文字填入输入框</li>
+      <li><b>增强提示词</b>：把一句模糊的话自动扩写成结构化指令，新手提需求的好帮手</li>
+    </ul>
+
+    <h4>2.2 底部工具栏 · 选模型 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h4>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th style="width:130px">模型</th><th>一句话定位</th></tr>
+      <tr><td><b>Auto</b>（默认）</td><td>根据任务复杂度、上下文长度、是否多模态等维度，自动选用最适配的模型——<b>新手阶段保持 Auto 即可</b></td></tr>
+      <tr><td><b>DeepSeek</b></td><td>综合能力强、推理快，日常任务首选</td></tr>
+      <tr><td><b>混元</b></td><td>中文理解最优，与腾讯文档、企业微信、腾讯会议贴合最顺畅</td></tr>
+      <tr><td><b>GLM</b></td><td>中文文本处理突出，支持文字＋图片的多模态任务</td></tr>
+      <tr><td><b>Kimi</b></td><td>超大量文本一口气读完并精准总结，海量材料场景最好用</td></tr>
+      <tr><td><b>MiniMax</b></td><td>轻量快速，简单问答和短任务响应快</td></tr>
+      <tr><td><b>自定义模型</b></td><td>填入名称、API 地址和密钥即可添加，兼容 OpenAI 协议，海外模型也可接入</td></tr>
+    </table></div>
+    <div class="tip">💡 一句话总结：先 Auto 起步，熟悉后按任务类型手动切换——「读长文档找 Kimi、写中文找混元、推理任务找 DeepSeek」。</div>
+
+    <h4>2.3 权限开关 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h4>
+    <ul>
+      <li><b>默认权限</b>：AI 仅操作工作目录内的文件；越界或高危操作（删除、系统命令、对外发送等）会先询问确认</li>
+      <li><b>完全访问权限</b>：允许 AI 直接执行更多操作。<b>注意这是全局开关</b>，开启后对所有任务（含新建任务）生效</li>
+      <li>日常建议保持默认权限；只有在可恢复、可隔离的任务里才短时间切到完全访问</li>
+    </ul>
+  </div>
+
+  <!-- 右侧结果区 -->
+  <div class="card">
+    <h3>3. 右侧结果区——产物、变更、预览 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h3>
+    <ul>
+      <li><b>产物面板</b>：任务生成的文档 / 表格 / PPT / 图片等全部集中在这里，<b>可下载</b>、可继续编辑，是「验收成果」的主入口</li>
+      <li><b>变更</b>：AI 改动了哪些文件、改了什么，逐条可追溯——你最关心的「AI 到底动了我什么」就看这里</li>
+      <li><b>预览</b>：不下载也能直接查看成品效果（HTML 页面、文档等），改完即看</li>
+    </ul>
+    <div class="tip">💡 建议这样体验：生成一份 PPT 或报告，在右侧依次点「预览 → 产物下载 → 变更记录」，亲眼看到「从对话到成品」的完整闭环。</div>
+  </div>
+
+  <!-- 两种模式 -->
+  <div class="card">
+    <h3>4. 新建会话与两种模式切换 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h3>
+    <div class="grid2">
+      <div>
+        <h4>自主工作</h4>
+        <p style="font-size:14.5px">AI 自主规划并执行任务，直接产出成品文件。适合：写报告、做表格、整理文件、生成 PPT 等要「出活儿」的任务。</p>
+      </div>
+      <div>
+        <h4>快速问答</h4>
+        <p style="font-size:14.5px">只回答、不执行、不动文件。适合：查资料、问概念、让 AI 帮你想方案——想到再切回自主工作。</p>
+      </div>
+    </div>
+    <p style="font-size:14px;color:var(--ink-soft)">新建会话时在输入框上方切换；建议用同一个问题分别跑两种模式，直观感受差异。</p>
+  </div>
+
+  <!-- 提示词方法论 -->
+  <div class="card">
+    <h3>5. 提示词方法论——把话说清楚，AI 才能把活干对</h3>
+
+    <h4>5.1 三个阶段（循序渐进）</h4>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th style="width:130px">阶段</th><th>要点</th><th>示例要素</th></tr>
+      <tr><td><b>一阶段 · 结构</b></td><td>角色 + 背景 + 任务 + 格式，结构化指令让 AI 精准理解</td><td>「你是资深运营（角色），针对双11复盘（背景），输出复盘报告（任务），用表格呈现（格式）」</td></tr>
+      <tr><td><b>二阶段 · 约束</b></td><td>字数限制、风格、禁止事项、输出要求，缩小发挥空间</td><td>「不超过 800 字、正式风格、不要形容词、输出成 Markdown」</td></tr>
+      <tr><td><b>三阶段 · 范例</b></td><td>提供参考样本和模板，提升模仿度</td><td>「参考这份往期报告的结构和语气来写」</td></tr>
+    </table></div>
+    <ul>
+      <li><b>进阶玩法 · 追问</b>：要求细化、换个角度、要求举例、质疑验证、格式转换——迭代逼近最佳答案</li>
+      <li><b>语气控制</b>：一句话切换输出风格——正式商务 / 友好亲切 / 简洁直接 / 礼貌委婉，可叠加使用（如「按正式提案风格重写，但要口语化的开场」）</li>
+    </ul>
+
+    <h4>5.2 三个常见错误</h4>
+    <div class="prompt bad"><span class="lbl">❌ 错误 1 · 指令太模糊</span>「给我写个报告」</div>
+    <div class="prompt"><span class="lbl">✅ 改成</span>「我是市场部新人，要向领导汇报本月工作。请根据这个文件夹内的内容生成月度汇报 PPT，包含数据亮点、成果展示、下一步计划，15 页以内，蓝白配色，版面留白」</div>
+    <div class="prompt bad"><span class="lbl">❌ 错误 2 · 不说清楚文件位置</span>「帮我处理发票」</div>
+    <div class="prompt"><span class="lbl">✅ 改成</span>「处理 D:/发票/2026-11 文件夹里的发票，逐张识别金额和日期，生成一张统计表格，保存到同目录」</div>
+    <div class="prompt bad"><span class="lbl">❌ 错误 3 · 希望的结果描述不清</span>「写得更专业一些」</div>
+    <div class="prompt"><span class="lbl">✅ 改成</span>「语言风格参考麦肯锡咨询报告：每个观点都要有数据支撑，避免主观形容词，用具体数字代替」</div>
+
+    <h4>5.3 提示词模板库（读 · 写 · 析 · 更多模板）</h4>
+    <p style="font-size:13.5px;color:var(--ink-soft)">每条提示词右侧都有「复制」按钮，点击即复制，粘贴到 WorkBuddy 输入框即可用。带【】的是占位符，粘贴后替换成你的实际内容。</p>
+
+    <h4>📘 读——读文件、读文档</h4>
+
+    <div class="pcard">
+      <div class="ptitle">长文读摘要</div>
+      <div class="pline"><span class="txt"><b>速览模式</b>：「用 300 字总结要点」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>精度模式</b>：「按章节提取，每章 3–5 个要点」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>定向模式</b>：「只提取有关『关键词』的内容」</span><button class="copy">复制</button></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">多文档对比</div>
+      <div class="pline"><span class="txt">「对比这两份文档，第一份是第二版，第二份是第三版，重点关注『关键词』，按表格输出：变化位置 / 第二版内容 / 第三版内容 / 变化类型 / 影响，不确定的标注『需人工核对』」</span><button class="copy">复制</button></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">外文文档</div>
+      <div class="pline"><span class="txt"><b>快译 · 快速看懂大意</b>：「翻译成中文，不用追求文采」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>精修 · 指定术语和风格</b>：「甲方统一译 Party A，保持正式商务风格」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>校对 · 关键信息回原文确认</b>：「金额、日期、人名必须核对原文」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="tip">🛟 外文翻译「翻车预防」三板斧：① 提供术语表　② 指定目标读者背景　③ 格式约束</div>
+
+    <div class="pcard">
+      <div class="ptitle">批量文件处理</div>
+      <div class="pline"><span class="txt"><b>格式转换</b>：「把发票文件夹里的所有 PDF 转成图片」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>批量重命名</b>：「按『日期-项目名-版本号』格式重命名这 50 个文件」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>文件归类</b>：「把下载文件夹里的文件按类型分到不同子文件夹」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>合并拆分</b>：「把客户文件夹里所有 Word 合并成一个 PDF」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>批量删除</b>：「删除前先列出文件让我确认」</span><button class="copy">复制</button></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">跨文档检索问答（可检索范围）</div>
+      <div class="pline"><span class="txt">本地电脑的文件和文件夹 ／ 腾讯文档 ／ ima 知识库 ／ 乐享知识库</span></div>
+    </div>
+
+    <h4>✍️ 写——本质是给 AI 一个结构模板</h4>
+
+    <div class="pcard">
+      <div class="ptitle">文件处理 <button class="copy full">复制</button></div>
+      <div class="pline"><span class="txt">【目录路径】下的【文件类型】【文件名称】文件</span></div>
+      <div class="pline"><span class="txt">操作：提取 / 重命名 / 分类 / 合并 / 比对</span></div>
+      <div class="pline"><span class="txt">规则：【具体规则】</span></div>
+      <div class="pline"><span class="txt">输出：【输出位置和格式】</span></div>
+      <div class="pline"><span class="txt">注意：原文件保留 / 不动 / 删除</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">信息整理 <button class="copy full">复制</button></div>
+      <div class="pline"><span class="txt">从【来源】中提取信息【描述】</span></div>
+      <div class="pline"><span class="txt">整理成【格式：表格 / 列表 / 文档】</span></div>
+      <div class="pline"><span class="txt">保存到【目标路径】</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">PPT <button class="copy full">复制</button></div>
+      <div class="pline"><span class="txt">生成【主题】的 PPT，面向【受众】，汇报时长【X】分钟，控制在【Y】页</span></div>
+      <div class="pline"><span class="txt">背景：一句话背景</span></div>
+      <div class="pline"><span class="txt">数据：关键数据点</span></div>
+      <div class="pline"><span class="txt">逻辑：按【结构】组织</span></div>
+      <div class="pline"><span class="txt">风格：【配色 + 布局要求】</span></div>
+      <div class="pline"><span class="txt">缺失数据标注「待补充」</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">内容创作</div>
+      <div class="pline"><span class="txt"><b>公众号推文</b>（选题角度 + 目标读者 + 字数）：「根据这份行业数据报告，写一篇面向职场新人的公众号推文，标题有吸引力，3 个小标题 + 导语，1000 字，结尾引导关注」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>短视频脚本</b>（时长 + 风格 + 核心信息）：「写一个 60 秒的短视频脚本，介绍新功能上线，轻松幽默风格，包含开场钩子 + 3 个亮点 + 结尾引导转发」</span><button class="copy">复制</button></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">邮件</div>
+      <div class="pline"><span class="txt">「写给【收件人】的【邮件类型】，目的是【核心目的】，关键信息：【具体内容，含时间、数据、背景】，语气【正式 / 友好 / 简洁】，控制在【X】字内」</span><button class="copy">复制</button></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">汇报</div>
+      <div class="pline"><span class="txt">「我是【岗位】，汇报给【对象】，我做了【列出事项 1、2、3】，数据按照成果-数据-遇到的问题-下阶段计划的结构，整理成【周报 / 月报】，突出【核心亮点】，控制在【X】字内」</span><button class="copy">复制</button></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">一稿多形态（原始素材：一份完整的工作总结 + 数据） <button class="copy full">复制</button></div>
+      <div class="pline"><span class="txt"><b>Prompt A · 邮件版</b>：150 字，只写 3 个关键结论和下周重点</span></div>
+      <div class="pline"><span class="txt"><b>Prompt B · 周报版</b>：按成果-数据-问题-计划四模块展开</span></div>
+      <div class="pline"><span class="txt"><b>Prompt C · PPT 大纲版</b>：生成五页大纲，每页一个要点</span></div>
+    </div>
+
+    <h4>📊 析——分析与研究</h4>
+
+    <div class="pcard">
+      <div class="ptitle">数据分析 <button class="copy full">复制</button></div>
+      <div class="pline"><span class="txt">分析【文件路径】的数据</span></div>
+      <div class="pline"><span class="txt">数据说明：简单描述数据包含什么</span></div>
+      <div class="pline"><span class="txt">分析需求 + 分析维度</span></div>
+      <div class="pline"><span class="txt">输出要求：格式 / 图表</span></div>
+      <div class="pline"><span class="txt"><b>图表选型口诀</b>：看趋势 → 折线图（月度数据变化趋势）｜ 看占比 → 饼状图（各类别占比）｜ 比大小 → 柱状图（各部门 Q1 指标完成情况）｜ 看流程 → 流程图 / 时间轴（项目各阶段的时间轴图）</span></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">行业研究</div>
+      <div class="pline"><span class="txt"><b>搜</b>（联网搜索收集素材）：「联网搜索【行业】2026 年市场规模、竞争格局、政策动向」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>读</b>（逐份消化关键信息）：每份报告用「精读模式」提取关键数据和核心观点</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>整</b>（整合多来源形成判断）：多来源对比，标记共识 / 分歧，形成综合结论；数据冲突时并列呈现，对不确定的信息标注「需人工核对」，标注来源</span><button class="copy">复制</button></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">方案对比</div>
+      <div class="pline"><span class="txt">「对比这两个方案，从以下维度分析：【维度1】【维度2】，哪个更优，为什么，最后给出建议，标注你的建议依据和不确定因素」</span><button class="copy">复制</button></div>
+    </div>
+
+    <div class="pcard">
+      <div class="ptitle">成果沉淀——把研究成果沉淀为常备素材</div>
+      <div class="pline"><span class="txt"><b>行业速查表</b>：「把这份报告的关键数据整理成一页速查表，含规模、增速、TOP3 玩家」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>竞品档案</b>：「提取报告中所有竞品信息，按公司整理成独立条目，标注来源」</span><button class="copy">复制</button></div>
+      <div class="pline"><span class="txt"><b>汇报素材库</b>：「把报告中的要点和关键数据摘出来，每条附来源，方便以后直接引用」</span><button class="copy">复制</button></div>
+    </div>
+
+    <h4>🧩 更多模板——拿来即用的完整提示词</h4>
+
+    <div class="pcard">
+      <div class="ptitle">简历筛选</div>
+      <div class="pline"><span class="txt">「根据『岗位JD.docx』中的要求，分析『候选人简历』文件夹内所有 PDF 简历。提取每人工作经验年限和核心技能，按匹配度从高到低排序。输出《候选人匹配度评分表》，包含排名、分数、核心亮点、关键提醒。无法从简历中确认的信息标注『未明确』，不要自行补全。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">制度文件知识库</div>
+      <div class="pline"><span class="txt">「请基于工作空间中的制度文件回答以下问题：① 最新的差旅报销标准是什么？请定位到具体条款，提取金额和票据要求。② 找出所有提到『试用期延长』的文件，返回匹配段落及所在文件名和章节。如不同文件之间存在冲突，请标注冲突来源，不要直接替我判断哪个版本有效。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">新员工入职培训计划</div>
+      <div class="pline"><span class="txt">「我是 HR 专员。请制定一份为期一周的新员工入职培训计划，包含：公司介绍、制度讲解、系统操作、团队融入、岗位技能 5 个模块。按天排布，每天 3–4 项内容，用表格呈现，标注每项的负责人和所需时长。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">会议纪要整理</div>
+      <div class="pline"><span class="txt">「把这份会议录音转写稿整理成『会后执行清单』：会议主题 / 已确认结论 / 行动项清单（每项含负责人、截止时间）/ 待确认事项 / 风险提醒。对负责人或截止时间未明确的标注『会议中未明确』。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">会议执行清单</div>
+      <div class="pline"><span class="txt">「你现在是会议执行清单助手。把以下会议记录整理成『会后执行清单』：【粘贴会议记录】严格按以下结构输出：会议主题 / 已确认结论 / 行动项（含负责人、截止时间，未明确的标注『未明确』）/ 待确认事项 / 风险提醒。不要大段复述原话，只保留对执行有用的信息。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">发票报销整理</div>
+      <div class="pline"><span class="txt">「读取『报销单据』文件夹内的发票图片或 PDF，尽可能提取每张票据的金额、日期、开票方、发票类型和用途说明。如果无法识别，请标注『需人工补录』，不要自行猜测。生成报销汇总表，按部门分类统计，并列出疑似不合规项、原因和需人工复核事项。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">费用分析与预警</div>
+      <div class="pline"><span class="txt">「分析『Q1 各部门差旅费.xlsx』：① 请先读取表头并确认字段含义，如缺少预算、实际支出、月份、部门等字段，请先列出缺失字段，不要自行假设；② 对比各月预算与实际支出偏差率；③ 标出超预算 20% 以上的条目并红色高亮；④ 按部门汇总 TOP5 高支出项目；⑤ 输出一份包含图表和专业注释的月度费用分析报告。关键金额和异常判断请标注数据来源，疑似问题列入『需人工复核』清单。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">应收账款对账</div>
+      <div class="pline"><span class="txt">「比对『应收账款.xlsx』与『银行流水.xlsx』两个表格。请先读取两个表的表头，确认『客户名称』『金额』『日期/流水号』等匹配字段是否存在；字段名称不一致时先给出映射建议。按确认后的字段匹配，标记已收款、未收款和金额不一致的记录，标红差异行。输出对账差异报告，并列出无法匹配或需人工复核的记录。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">合同审阅</div>
+      <div class="pline"><span class="txt">「请审阅这份采购合同，按以下维度输出结构化摘要：① 合同双方 ② 合同标的 ③ 金额与付款方式 ④ 交付周期 ⑤ 违约责任 ⑥ 合同期限 ⑦ 需要重点关注的风险条款（如不对等条款、模糊表述）⑧ 原文未明确的信息标注『未提及』，不要自行推测。请区分『事实摘要』『风险提示』『需专业法务判断』三类内容，输出表格形式，引用关键条款原文位置，最后补充『需人工确认事项』清单。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">政策法规跟踪</div>
+      <div class="pline"><span class="txt">「联网搜索 2025–2026 年数据安全相关法规更新，按时间线整理：法规名称与发布机构 / 核心影响条款 / 对企业合规的具体要求 / 生效与过渡期限。输出对比表格，标注每条法规的原始来源链接，优先引用官方发布渠道；无法确认来源可靠性的内容标注『需人工核验』。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">用户反馈分析</div>
+      <div class="pline"><span class="txt">「分析『用户评论.xlsx』中『评论内容』列。请先确认是否存在『评论内容』字段；如字段名称不同，请给出字段映射建议。统计高频关键词和情感倾向（正面 / 负面 / 中性），输出词频排名 TOP20、情感占比饼图、3 条核心洞察和改进建议。对无法判断情感倾向的评论标注『需人工复核』。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">竞品调研</div>
+      <div class="pline"><span class="txt">「帮我调研 XX 行业 TOP5 竞品，从公开渠道搜集信息，包含：市场概况 / TOP5 产品对比（功能、定价、用户口碑）/ 机会与威胁分析 / 我们的可借鉴点。要求有数据支撑、结构清晰，约 1500 字，标注信息来源和发布时间。无法确认来源可靠性的内容标注『需人工核验』。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">销售业绩分析</div>
+      <div class="pline"><span class="txt">「分析『Q2 销售数据.xlsx』：① 请先读取表头并确认区域、销售额、目标值、时间等字段是否存在，缺失字段先列出，不要自行假设；② 按区域分组统计季度销售额和完成率；③ 计算各区域环比增长率；④ 用柱状图对比，标注 TOP3 和末 3 位；⑤ 对末 3 位区域给出 2 条改善建议，并说明建议依据。」</span><button class="copy">复制</button></div>
+    </div>
+    <div class="pcard">
+      <div class="ptitle">年度总结汇报</div>
+      <div class="pline"><span class="txt">「我是 XX 部门负责人。帮我撰写年度工作总结，汇报对象为总经理。过去一年核心数据和事件：【填入具体数据和事项】。请按以下结构组织：① 年度关键成果（用数据说话，每个成果一句话）② 核心指标达成率（对比年度目标，用表格呈现）③ 问题与反思（2–3 条，如实陈述）④ 明年战略方向（3 个关键词 + 对应举措）⑤ 需要的资源和支持。语气正式且坦诚，控制在 2000 字以内。对缺失数据标注『待补充』，不要夸大成果或编造指标。」</span><button class="copy">复制</button></div>
+    </div>
+
+    <h4>5.4 建立个人提示词库（让好提示词复利）</h4>
+    <ul>
+      <li><b>资料库法</b>：在资料库建立提示词文件，按类型存放好用的提示词</li>
+      <li><b>记忆法</b>：在对话中告诉 WorkBuddy「把这次任务里用的提示词整理保存到提示词库，按类别分类，加上任务背景说明」</li>
+      <li><b>团队共享</b>：建立团队共享提示词库，团队共同维护一个共享的提示词文档</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- ② 进阶篇 -->
+<!-- ================================================================ -->
+<section id="advanced">
+  <h2 class="sec"><span class="num">2</span>进阶篇 · 五大扩展能力</h2>
+  <p class="sec-sub">Skill 技能 → MCP 扩展 → 专家 → 记忆系统 → 自动化任务，再加多会话并行。先讲概念，再动手体验。</p>
+
+  <div class="card">
+    <h3>1. Skill 技能——给大模型装的操作手册与工具包</h3>
+
+    <h4>1.1 推荐技能（安装技能页） <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h4>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th style="width:190px">技能</th><th>用途</th></tr>
+      <tr><td><b>办公文档四件套</b></td><td>PDF / Word / PPT / Excel 专业处理能力，最高频安装</td></tr>
+      <tr><td><b>Web Search</b></td><td>增强搜索表现能力，先查再说</td></tr>
+      <tr><td><b>Skill Scanner</b></td><td>给 Skill 生态加一道安检，用于安装技能、包或插件前的安全检查</td></tr>
+      <tr><td><b>self-improving agent</b></td><td>记录自身发现以实现自我改进</td></tr>
+      <tr><td><b>Find Skills</b></td><td>智能搜索和发现技能，让 AI 自己找到最合适的技能</td></tr>
+      <tr><td><b>Frontend Design</b></td><td>创建独特、高质感的生产级前端界面，生成创意、精致的代码</td></tr>
+      <tr><td><b>agent browser</b></td><td>让 AI 能像人一样操作真实浏览器、网页交互，而不只是单端文本</td></tr>
+      <tr><td><b>Proactive Agent Skill</b></td><td>更主动、更智能的规划改进</td></tr>
+    </table></div>
+
+    <h4>1.2 自定义技能——什么场景值得做成技能</h4>
+    <ul>
+      <li>同一个流程<b>反复执行</b>：如每月汇总数据出报表</li>
+      <li>流程有<b>固定的输入和输出格式</b>：如按固定模板输出分析报告</li>
+      <li>希望<b>团队统一操作标准</b>：如新人入职引导、项目立项模板、合同审核流程</li>
+    </ul>
+
+    <h4>1.3 创建方式 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h4>
+    <ul>
+      <li><b>上传</b>：技能上传包含 <code>SKILL.md</code> 的文件夹或 <code>.zip</code> 包</li>
+      <li><b>对话创建</b>：在对话里用 <code>@skill-creator</code>，描述需求自动生成。写需求时记住三点：<b>触发条件要具体</b>（什么情况、什么关键词触发）；<b>步骤要分条</b>（每一步做什么、产出什么）；<b>输出要有格式</b>（表格、分段、指定字段等）</li>
+    </ul>
+
+    <h4>1.4 注意事项</h4>
+    <ul>
+      <li>不用的技能<b>及时卸载</b></li>
+      <li>同类型技能<b>只保留一个</b>，避免互相干扰</li>
+      <li>新技能先用<b>小任务测试</b>再上正式任务</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>2. MCP 扩展配置——AI 与外部系统通信的标准协议</h3>
+    <p>MCP 是让 AI 借助连接器打通现有业务系统的标准协议：官网、数据库、内部系统都能接。</p>
+    <ul>
+      <li><b>官方预置</b>：平台连接直接添加（腾讯文档、企业微信、GitHub、邮箱等），点授权即可用</li>
+      <li><b>自定义连接器</b>：MCP 广场里别人写好的，复制安装指令粘贴到 <code>mcp.json</code>；公司内部已有现成 MCP Server 的，自行开发接入</li>
+      <li><b>配置级别</b>：
+        <ul>
+          <li><b>用户级</b>：配置一次，所有项目可用，路径 <code>/Users/你的电脑用户名/.workbuddy/mcp.json</code>（Windows：<code>C:\Users\用户名\.workbuddy\mcp.json</code>）</li>
+          <li><b>项目级</b>：仅对当前项目生效，路径 <code>项目文件夹名称/.workbuddy/mcp.json</code></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="warn">⚠️ 涉及修改 <code>mcp.json</code> 的操作建议由 IT 或研发同事协助；改完配置需在连接器管理里信任该服务后才会生效。</div>
+  </div>
+
+  <div class="card">
+    <h3>3. 专家——把专家的思考方式固化成可复用的 AI 角色</h3>
+    <ul>
+      <li><b>专家的本质</b>：系统将 AI 底层的 System Prompt 替换为专业指令集，带来两样东西——<b>某个专业领域的方法论</b>（固定思考框架、分析逻辑）和<b>边界约束</b>（输出规范、禁用范围）</li>
+      <li><b>专家团队</b>：多个不同领域的专家共同完成一个复杂任务。什么时候需要：<b>重复领域复现出现的工作</b>（医疗器械注册、跨境电商税务、教育政策研究）；<b>小众专业领域缺少现成专家</b>（地方性政策解读、特色细分行业案例、冷门技术架构评审）；<b>个人专业经验的体系化利用</b>（积累的投资分析框架、咨询策略体系）</li>
+    </ul>
+
+    <h4>3.1 创建专家 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h4>
+    <p>「我的专家」→「创建专家」，系统自动调用 <code>@expert-manager</code> 并预填创建模板；按模板描述专家角色和擅长领域后，系统会根据内容推荐行业分类，核对确认即自动生成。</p>
+
+    <h4>3.2 写好专家的三条标准</h4>
+    <div class="prompt bad"><span class="lbl">❌ 角色模糊</span>「审计专家」</div>
+    <div class="prompt"><span class="lbl">✅ 角色具体</span>「擅长制造业成本核算和税务筹划」</div>
+    <div class="prompt bad"><span class="lbl">❌ 经验没数字</span>「审计经验丰富」</div>
+    <div class="prompt"><span class="lbl">✅ 经验有数字</span>「服务过 5 家上市公司年报审计」</div>
+    <p style="font-size:14.5px">另外：<b>关键词准确</b>——行业术语、法规编号、工具名称等尽量写进描述。</p>
+    <div class="tip">💡 价值总结：本质是把企业专家的思考方式固化成可复用的 AI 角色。单个专家限定某专业工作，专家团队能够多角色协同；自定义专家帮企业把内部独有的经验沉淀下来，不会因人员流动而流失。</div>
+  </div>
+
+  <div class="card">
+    <h3>4. 记忆系统——越用越顺手 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h3>
+    <ul>
+      <li><b>云端记忆</b>：跨设备的长期画像与历史对话检索，还支持导入其他智能体的记忆</li>
+      <li><b>本地记忆</b>：写入本地记忆文件的个人与项目偏好，可随时查看修改</li>
+      <li>用法：直接在对话里说「记住我喜欢周报按成果/过程/问题三段写」——下次不用重复交代</li>
+    </ul>
+    <div class="tip">💡 一句话定位：每次都要重复交代的事，交给记忆。</div>
+  </div>
+
+  <div class="card">
+    <h3>5. 自动化任务——从批量重复性的工作中解放 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h3>
+    <p>配置一次，到点自动执行，结果按指定方式送达。适合每天、每周固定要干的事。</p>
+    <h4>5.1 三种创建方式</h4>
+    <ol>
+      <li><b>定时任务页添加</b>：左侧导航「定时任务」→ 右上角「添加」，填写任务名称、提示词、工作空间、定时规则（每天 / 间隔执行）、模型与技能，可选「推送到小程序」</li>
+      <li><b>从模板新建</b>：选择推荐模板（每日 AI 新闻推送、每周工作周报、会议前准备等），自动填好名称、提示词和执行时间，改改就能用</li>
+      <li><b>对话创建</b>：在普通对话中直接说「每天早上 8 点提醒我…」，WorkBuddy 会帮你创建定时任务</li>
+    </ol>
+    <h4>5.2 三个最常用示例</h4>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>示例</th><th>规则</th><th>内容</th><th>价值</th></tr>
+      <tr><td>日报 · 晨间简报</td><td>每工作日 09:00</td><td>今日待办 + 昨日未完成 + 一条提醒</td><td>一睁眼就收到现成清单</td></tr>
+      <tr><td>周提醒 · 周五交付</td><td>每周五 16:00</td><td>未完成事项 + 拟好的周报草稿</td><td>提醒和草稿一起送到，改改就交</td></tr>
+      <tr><td>定时汇总 · 周一归拢</td><td>每周一 09:00</td><td>散落各处的信息归成一张表</td><td>打开就是一张表</td></tr>
+    </table></div>
+    <h4>5.3 配置前三条提醒</h4>
+    <ol>
+      <li><b>想清楚再开启</b>：频率别贪高，先设一周一次试跑</li>
+      <li><b>明确数据来源与结果去向</b>：不要让它满世界找</li>
+      <li><b>涉及隐私与商业机密的汇总</b>：先脱敏、先确认权限</li>
+    </ol>
+    <div class="tip">💡 一条关系式：技能是「教它怎么做」，自动化是「到点让它自己做」——两者配合，重复劳动才能真正甩掉。</div>
+  </div>
+
+  <div class="card">
+    <h3>6. 多会话并行协作 <span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></h3>
+    <p>支持同时创建和处理多个任务，各任务独立推进互不影响。体验方式：同时发起「写周报 + 整理文件夹 + 生成图表」三个任务，切回任务列表看进度，逐个验收产物。</p>
+  </div>
+
+  <div class="card">
+    <h3>7. 进阶能力决策表（对号入座）</h3>
+    <div class="scroll-x"><table class="tbl">
+      <tr><th>你的卡点</th><th>该用哪个能力</th><th>一句话理由</th></tr>
+      <tr><td>「没人帮我想 / 判断」</td><td>专家</td><td>把领域专家的思考框架装进 AI</td></tr>
+      <tr><td>「做法不统一、流程重复」</td><td>技能</td><td>教它按标准流程怎么做</td></tr>
+      <tr><td>「系统和 AI 连不上」</td><td>连接器 / MCP</td><td>标准协议打通业务系统</td></tr>
+      <tr><td>「每次都要重复交代偏好」</td><td>记忆</td><td>说一次，以后都记住</td></tr>
+      <tr><td>「重复劳动太多」</td><td>自动化</td><td>定个闹钟让它自己干</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- ③ 实战篇 -->
+<!-- ================================================================ -->
+<section id="practice">
+  <h2 class="sec"><span class="num">3</span>实战篇 · 动手案例</h2>
+  <p class="sec-sub">8 个案例覆盖文件处理、文档、数据分析与自动化四类高频场景。每个案例都给出适用场景、操作步骤和预期效果，点击标题旁的 ▶ 图标即可拉起客户端，跟着步骤动手试。</p>
+
+  <div class="case">
+    <div class="case-head"><h4>案例 1 · 批量文件归类和重命名</h4><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></div>
+    <div class="case-body">
+      <h5>适用场景</h5>
+      <p>桌面 / 下载文件夹里堆积上百个杂乱文件（截图、文档、报表混在一起），人工整理要半小时。让 WorkBuddy 用一次对话完成归类与重命名。</p>
+      <h5>关键步骤</h5>
+      <ol class="steps">
+        <li>准备一个含 30–50 个混杂文件的测试文件夹（如 <code>D:/练习/乱文件夹</code>）</li>
+        <li>在客户端输入：「把下载文件夹里的文件按类型分到不同子文件夹，再按『日期-项目名-版本号』格式重命名」</li>
+        <li>观察 AI 先列出整理方案 / 文件清单，涉及删除类操作会先请求确认</li>
+        <li>在右侧「变更」面板查看每个文件的改动记录</li>
+        <li>打开资源管理器核对整理后的目录结构</li>
+      </ol>
+      <h5>预期效果</h5>
+      <p>文件按类型自动归入子文件夹并统一命名，全程约 1–2 分钟；「变更」面板可逐条追溯，删除操作有确认清单——安全与高效，一次拿捏。</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><h4>案例 2 · 识别发票</h4><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></div>
+    <div class="case-body">
+      <h5>适用场景</h5>
+      <p>财务 / 行政人员每月要人工录入几十张发票信息。让 WorkBuddy 把一叠发票图片 / PDF 批量识别成统计表格。</p>
+      <h5>关键步骤</h5>
+      <ol class="steps">
+        <li>准备 5–10 张发票照片或 PDF 放入一个文件夹</li>
+        <li>输入：「识别这个文件夹里的发票，逐张提取开票方、金额、日期、税号，整理成 Excel 表格，保存到同目录，原文件保留」</li>
+        <li>观察 AI 逐张读取并抽取字段（可切 GLM 等支持图片的模型）</li>
+        <li>在产物面板打开生成的 Excel 核对</li>
+      </ol>
+      <h5>预期效果</h5>
+      <p>输出一张结构化发票台账（金额、日期、税号齐全），抽查 2–3 张与原图一致；顺带试试「格式转换：把发票 PDF 转成图片」，一鱼两吃。</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><h4>案例 3 · 从素材生成结构化报告</h4><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></div>
+    <div class="case-body">
+      <h5>适用场景</h5>
+      <p>手头有一堆零散材料（会议纪要、数据表、往期报告），要快速整合成一份正式报告。体验「素材 → 结构化 Word 报告」的完整链路。</p>
+      <h5>关键步骤</h5>
+      <ol class="steps">
+        <li>把素材文件拖入对话或放入工作目录</li>
+        <li>输入结构化指令：「从这些材料中提取本月关键进展和数据，按『成果-过程-问题-下一步计划』四部分生成 Word 报告，语言风格参考麦肯锡咨询报告，每个观点有数据支撑，800 字以内」</li>
+        <li>展示中间过程：AI 如何提炼要点、下钻数据</li>
+        <li>追问修改：「第二部分补充和上月对比」——体验「追问 ≠ 重来」</li>
+        <li>在产物面板下载 .docx</li>
+      </ol>
+      <h5>预期效果</h5>
+      <p>一份结构完整、带数据支撑的 Word 报告，约 1–3 分钟生成；通过追问实现局部修改而非重写，你会掌握「迭代式提需求」。</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><h4>案例 4 · 从零生成完整文档</h4><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></div>
+    <div class="case-body">
+      <h5>适用场景</h5>
+      <p>手头没有任何素材，只有一个主题（如「新产品培训方案」）。体验 WorkBuddy 自主调研、构思并产出完整文档，顺带玩转「一稿多形态」。</p>
+      <h5>关键步骤</h5>
+      <ol class="steps">
+        <li>输入：「帮我写一份 XX 产品客户培训方案，包含培训目标、对象、课程大纲、时间安排、考核方式，2000 字以内」</li>
+        <li>体验三阶段提示词升级：先要初稿 → 加约束（字数/风格）→ 给范例（参考某往期方案）</li>
+        <li>试一试一稿多形态：基于同一份内容生成邮件版（150 字摘要）、周报版、PPT 大纲版</li>
+        <li>产物面板分别下载 Word 与 PPT</li>
+      </ol>
+      <h5>预期效果</h5>
+      <p>从一句主题到可用文档 + 三个衍生形态，突出「同一份内容、多种交付格式」的高光时刻，最有成就感的环节。</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><h4>案例 5 · 销售数据分析</h4><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></div>
+    <div class="case-body">
+      <h5>适用场景</h5>
+      <p>销售团队每月有 Excel 流水数据，人工做透视表和图表费时。体验「一份原始 Excel → 图表 + 分析结论」。</p>
+      <h5>关键步骤</h5>
+      <ol class="steps">
+        <li>准备一份含日期、产品、地区、销售额、毛利率的模拟销售 Excel</li>
+        <li>输入：「分析这个文件的销售数据：先简单说明数据包含什么，再分析月度销售趋势、各产品占比、各地区销售额对比，输出分析结论和对应图表」</li>
+        <li>对照图表选型口诀检验结果：看趋势→折线图、看占比→饼状图、比大小→柱状图</li>
+        <li>追问下钻：「Q3 环比下滑最严重的产品是哪个？列出可能原因」</li>
+        <li>产物面板查看生成的分析报告 + 图表文件</li>
+      </ol>
+      <h5>预期效果</h5>
+      <p>输出带折线图、饼图、柱状图的分析报告，结论可被数据验证；完整看到「数据 → 图表 → 结论 → 追问下钻」的分析闭环。</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><h4>案例 6 · 运营数据分析</h4><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></div>
+    <div class="case-body">
+      <h5>适用场景</h5>
+      <p>运营同学手里有活动数据（PV/UV、转化率、渠道来源），需要周度复盘。体验「渠道效果对比 + 可视化周报」。</p>
+      <h5>关键步骤</h5>
+      <ol class="steps">
+        <li>准备一份含渠道、曝光、点击、转化、留存的多周运营数据</li>
+        <li>输入：「分析这个文件的运营数据，对比各渠道的转化率与获客成本，找出表现最好和最差的渠道，说明判断依据，生成一页可视化周报」</li>
+        <li>观察 AI 的分析维度拆解（渠道对比 → 异常定位 → 归因）</li>
+        <li>追加约束：「不确定的数据标注【需人工核对】」——养成边界意识</li>
+        <li>导出周报成品</li>
+      </ol>
+      <h5>预期效果</h5>
+      <p>一份渠道对比周报：最优/最差渠道结论明确、判断依据可追溯、不确定项有标注，体现「AI 分析 + 人工把关」的正确姿势。</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><h4>案例 7 · 每天定时推送 AI 简报</h4><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></div>
+    <div class="case-body">
+      <h5>适用场景</h5>
+      <p>想每天早上自动收到行业动态？跟着走完「连接邮箱 → 手动跑通 → 设定时任务 → 手机收简报」的完整自动化链路。</p>
+      <h5>关键步骤</h5>
+      <ol class="steps">
+        <li>先通过连接器连接 QQ 邮箱（授权登录即可完成绑定）</li>
+        <li>手动执行第一条简报验证链路：「生成今天的资讯简报，包含本地天气、AI 行业动态、重点新闻和我的任务摘要，发送到我的 QQ 邮箱」（约 2–3 分钟，先验证发送成功再开启自动化）</li>
+        <li>创建定时任务：「创建一个定时任务，每天早上 8:30 为我生成资讯简报并发送到 QQ 邮箱」</li>
+        <li>在左侧「定时任务」里查看任务与运行记录</li>
+        <li>（可选）试试推送到 WorkBuddy 小程序，手机端直接查看结果</li>
+      </ol>
+      <h5>预期效果</h5>
+      <p>每天早上邮箱准时收到简报，工作目录同步存档；个性化调整一句话搞定（只发工作日、只保留财经资讯、改成简洁专业语气），体会「配置一次，长期受益」。</p>
+    </div>
+  </div>
+
+  <div class="case">
+    <div class="case-head"><h4>案例 8 · 每周自动生成周报</h4><span class="demo"><svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor" aria-hidden="true"><path d="M6 3.6c0-.9 1-1.5 1.8-1L13.9 7a1.2 1.2 0 0 1 0 2L7.8 13.4c-.8.5-1.8-.1-1.8-1V3.6z"/></svg></span></div>
+    <div class="case-body">
+      <h5>适用场景</h5>
+      <p>每周五写周报是所有人的痛。让定时任务自动汇总本周任务记录、拟好周报草稿。</p>
+      <h5>关键步骤</h5>
+      <ol class="steps">
+        <li>本周有若干真实任务记录（素材不够就先跑几个任务攒一攒）</li>
+        <li>创建定时任务：「每周五 16:00 汇总我本周完成的任务，按成果类、过程类、问题类三段整理成周报草稿，保存到『周报』文件夹」</li>
+        <li>到点自动执行，产物面板查看草稿</li>
+        <li>人工微调后直接提交——强调「AI 出草稿，人来定稿」</li>
+        <li>结合「一稿多形态」提示词，同一内容衍生邮件版 / PPT 版</li>
+      </ol>
+      <h5>预期效果</h5>
+      <p>周五下午自动收到结构化周报草稿，改改就交；与案例 7 呼应，构成「日报 + 周报」自动化组合拳。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<!-- ④ 常见问题 -->
+<!-- ================================================================ -->
+<section id="faq">
+  <h2 class="sec"><span class="num">4</span>常见问题 FAQ</h2>
+  <p class="sec-sub">按「安装登录 → 文件与任务 → 权限安全 → 网络与错误码 → 概念辨析」分类，答复口径以官方文档为准。</p>
+
+  <h3>🔌 安装与登录</h3>
+  <details>
+    <summary>更新时提示「检测到应用安装目录下存在用户项目目录」怎么办？</summary>
+    <div class="ans"><b>原因：</b>WorkBuddy 更新或重装时安装目录会清空并重新写入文件，目录里如有本地文件可能被覆盖丢失。<br><b>处理：</b>前往 WorkBuddy 官网手动下载最新版安装包覆盖安装；重要项目文件建议存放在独立目录，不要放在安装目录下。</div>
+  </details>
+  <details>
+    <summary>升级或重启后，原来的工作空间文件夹不见了？</summary>
+    <div class="ans">历史工作目录通常还在本地磁盘：Windows 在 <code>C:\Users\&lt;用户名&gt;\workbuddy</code>，Mac 在 <code>/Users/用户名/WorkBuddy</code>。打开文件管理器 / Finder 找到以日期或自定义名字命名的文件夹，通过 WorkBuddy 重新打开即可找回历史记录。建议重要文件同步备份到独立目录。</div>
+  </details>
+  <details>
+    <summary>点击 WorkBuddy 无反应、无法登录或登录失败？</summary>
+    <div class="ans">按三个常见原因排查：<br>① <b>未设置默认浏览器</b>——将 Chrome（Mac 也可 Safari）设为默认浏览器后重试，或复制登录链接自行粘贴到浏览器完成验证；<br>② <b>账号文件夹无操作权限</b>——检查并给当前用户授予应用数据目录权限；<br>③ <b>安全软件拦截</b>——WorkBuddy 常被火绒、360 安全卫士、电脑管家、Windows 安全中心误拦，临时退出后重试。</div>
+  </details>
+
+  <h3>📄 文件与任务</h3>
+  <details>
+    <summary>AI 读不了我的图片 / PDF / Excel / Word？</summary>
+    <div class="ans">常见原因：当前模型不支持该文件类型，或未安装相关插件与 Skill。<b>处理：</b>① 切换到支持图片 / 文档输入的模型；② 分步骤描述需求；③ 在技能市场安装文档处理类 Skill（如办公文档四件套）。</div>
+  </details>
+  <details>
+    <summary>生成的文件打不开？</summary>
+    <div class="ans">多半是需求里没指定输出格式。下次下达任务时明确说明要生成的文件类型——「生成 Word / Excel / PDF / PPT」。上传文件方面：支持 PDF、Word、Excel、CSV、PPT、图片、ZIP 等常见格式，大文件可先压缩或拆分。</div>
+  </details>
+  <details>
+    <summary>提示「文件格式不支持预览」或「文件已被占用」？</summary>
+    <div class="ans">「不支持预览」通常是文件损坏或后缀与真实格式不一致，用原应用打开检查或另存为标准格式后重试。「已被占用」说明文件正被其他程序 / 窗口占用，暂时只能查看；关闭占用它的程序后重新打开即可编辑。</div>
+  </details>
+  <details>
+    <summary>文件在别处被改了，WorkBuddy 会覆盖别人的修改吗？</summary>
+    <div class="ans"><b>不会自动覆盖。</b>会提示「文件在别处发生了修改」，你可以选择：<b>刷新</b>——载入外部最新版本（当前未保存的编辑会被替换）；<b>另存为</b>——保留你的编辑内容另存一份副本。</div>
+  </details>
+  <details>
+    <summary>任务执行很久 / 卡住没响应怎么办？</summary>
+    <div class="ans">运行缓慢：先确认网络稳定，尽量减少一次性过长过大的复合任务，必要时拆成多个独立任务并行或切换模型。卡住无响应：① 点击发送任务处的停止按钮；② 切换其他模型；③ 重新执行历史任务。</div>
+  </details>
+  <details>
+    <summary>回复乱码、胡乱输出或长时间无响应？</summary>
+    <div class="ans">多与模型异常、任务过重或网络不稳定有关：<b>先切换模型测试 → 拆小任务 → 记录是否伴随错误码 / 超时 / 网络波动</b>，必要时带着错误码联系支持。</div>
+  </details>
+  <details>
+    <summary>在手机上（企微 / 飞书 / 微信）让它上传我电脑里的文件，为什么不行？</summary>
+    <div class="ans">移动端下发指令时，WorkBuddy 受设备权限与平台能力限制，无法直接完成本地桌面文件上传。建议改为在本机侧明确指定文件路径后再执行，或用助理工作空间远程派任务后在本机查看产物。</div>
+  </details>
+  <details>
+    <summary>整理桌面后感觉文件丢了？</summary>
+    <div class="ans">整理类任务执行前请先备份桌面重要文件；执行后优先检查目标整理目录与回收站（删除保护默认会先列清单确认）。若仍有异常，保留生成脚本与执行结果截图后再排查。</div>
+  </details>
+
+  <h3>🔐 权限与安全</h3>
+  <details>
+    <summary>默认权限会不会让 AI 什么都做不了？</summary>
+    <div class="ans">不会。沙箱内的常规操作照常执行，只有越界和高危操作（删除、系统命令、对外发送等）才需要确认。日常写作、分析、生成文档等任务基本不受影响。</div>
+  </details>
+  <details>
+    <summary>完全访问权限是全局的吗？开了还能关回去吗？</summary>
+    <div class="ans"><b>是全局开关</b>：开启后所有任务（包括之后新建的）都会切到完全访问权限，不只是当前任务。<b>可以随时关回</b>：回到输入框底部的权限面板，关闭「允许完全访问」开关即可恢复默认权限。日常建议保持默认权限。</div>
+  </details>
+  <details>
+    <summary>默认权限下 AI 每一步都要问我吗？</summary>
+    <div class="ans">不是每一步。只有超出沙箱范围或属于高危类型的操作才会询问。配合安全中心的「删除保护」，删除类操作会先列出文件清单等你确认。</div>
+  </details>
+
+  <h3>🌐 网络与错误码</h3>
+  <details>
+    <summary>错误码 1001 / 3008 是什么意思？</summary>
+    <div class="ans"><b>1001</b>：多与模型侧状态有关，优先切换模型重试。<b>3008</b>：本次模型没有返回可用的回答或操作指令，任务暂时无法继续——重试或换模型即可。</div>
+  </details>
+  <details>
+    <summary>错误码 3002 / 3003（网络连接失败 / 超时）怎么处理？</summary>
+    <div class="ans">① 先确认是公司网络还是家庭网络；② 公司网络建议联系企业 IT 协助排查，家庭网络按官网网络排查流程处理；③ 检查并关闭网络代理；④ 下载 / 上传任务可先暂停或换更稳定的网络、切换模型。<br><b>好消息：</b>网络波动时 WorkBuddy 会自动重连，已生成的内容和执行记录会保留；网络恢复后自动从断点继续，不会新开一轮对话。</div>
+  </details>
+
+  <h3>🧭 概念辨析（最容易混淆）</h3>
+  <details>
+    <summary>专家、技能、连接器、记忆、自动化到底有什么区别？</summary>
+    <div class="ans">一张决策表对号入座：<br>• <b>专家</b> = 「没人帮你想 / 判断」→ 把领域专家的思考框架装进 AI<br>• <b>技能</b> = 「做法不统一 / 流程重复」→ 教它按标准流程怎么做<br>• <b>连接器 / MCP</b> = 「系统和 AI 连不上」→ 标准协议打通业务系统<br>• <b>记忆</b> = 「每次都要重复交代」→ 说一次，以后都记住<br>• <b>自动化</b> = 「重复劳动太多」→ 定个闹钟让它到点自己干<br>关系式：技能是「教它怎么做」，自动化是「到点让它自己做」，两者配合才能甩掉重复劳动。</div>
+  </details>
+  <details>
+    <summary>我的提示词和数据会不会被拿去训练 / 泄露？</summary>
+    <div class="ans">WorkBuddy 提供多层保护：沙箱安全（AI 操作在沙箱内运行）、敏感保护（敏感信息防护）、删除保护（删除前确认清单）。涉及商业机密的汇总任务，建议先脱敏、确认权限再执行；企业客户可参考官方服务协议与隐私保护指引了解数据合规细节。</div>
+  </details>
+  <details>
+    <summary>如何让团队共享提示词和经验？</summary>
+    <div class="ans">三条路：① 在<b>资料库</b>建立提示词文件，按类型存放；② 用<b>记忆功能</b>，在对话中告诉 WorkBuddy「把这次任务用的提示词整理保存到提示词库」；③ 建立<b>团队共享提示词库</b>，团队共同维护一个共享文档。企业独有经验还可以做成<b>自定义专家 / 技能</b>沉淀下来，不因人员流动流失。</div>
+  </details>
+  <details>
+    <summary>新手第一步到底该干什么？</summary>
+    <div class="ans">推荐三步走：① 模型保持 <b>Auto</b>，权限保持<b>默认权限</b>；② 打开「发现 → 灵感」选一个场景卡片（自动配好提示词、技能和专家）跑第一个任务；③ 用右侧结果区完成「预览 → 下载产物 → 看变更」的验收闭环。跑通这三步，WorkBuddy 就算上手了。</div>
+  </details>
+</section>
+
+<footer>
+  <p>WorkBuddy 客户培训手册 · 边读边试，边学边用</p>
+  <p>内容基于 WorkBuddy 官方文档（workbuddy.cn/docs/workbuddy）与产品学习资料整理，功能以客户端实际版本为准</p>
+</footer>
+
+</main>
+
+<script>
+  // 顶部导航高亮
+  const links=[...document.querySelectorAll('nav.tabs a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  window.addEventListener('scroll',()=>{
+    let cur=0;
+    secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<120)cur=i;});
+    links.forEach((a,i)=>a.classList.toggle('active',i===cur));
+  },{passive:true});
+
+  // Toast
+  let toastTimer;
+  function showToast(msg){
+    const t=document.getElementById('toast');
+    t.textContent=msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+  }
+
+  // 一键复制提示词
+  function copyText(text,btn){
+    const done=()=>{const o=btn.textContent;btn.textContent='✓ 已复制';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done');},1500);};
+    const fallback=()=>{const ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(fallback);}else{fallback();}
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('.copy');
+    if(!btn)return;
+    const line=btn.closest('.pline')||btn.closest('.pcard');
+    let text;
+    if(btn.classList.contains('full')){
+      text=[...line.querySelectorAll('.pline .txt')].map(n=>n.textContent).join('\n');
+    }else{
+      text=line.querySelector('.txt').textContent;
+    }
+    text=text.replace(/^[「『]+/,'').replace(/[」』]+$/,'').trim();
+    copyText(text,btn);
+  });
+
+  // 点击体验图标 → 通过 workbuddy:// 深链直达客户端对应页面
+  // 路由表来自客户端 deep link 解析：chat/{id}、home、projects、skills、experts、connectors、automation、my-files、agentmail、plugin-market/{id}、genie、teams、channels
+  const ROUTE_RULES=[
+    ['案例','workbuddy://home'],
+    ['技能','workbuddy://skills'],
+    ['MCP','workbuddy://connectors'],
+    ['连接器','workbuddy://connectors'],
+    ['专家','workbuddy://experts'],
+    ['自动化','workbuddy://automation'],
+    ['定时','workbuddy://automation'],
+    ['项目','workbuddy://projects'],
+    ['邮箱','workbuddy://agentmail'],
+  ];
+  function routeFor(el){
+    // 取图标所在上下文的文字：表格单元格 / 案例卡 / 所属卡片的首个标题
+    let scope=el.closest('td,.case,.card')||el.parentElement;
+    let text='';
+    if(scope.matches('td')) text=scope.textContent;
+    else{const h=scope.querySelector('.case-head h4,h3,h4');text=h?h.textContent:scope.textContent;}
+    for(const[kw,url]of ROUTE_RULES){if(text.includes(kw))return url;}
+    return 'workbuddy://home';
+  }
+  document.querySelectorAll('.demo').forEach(el=>{
+    el.setAttribute('title','点击图标，直达 WorkBuddy 对应页面');
+    el.setAttribute('role','button');
+    el.addEventListener('click',()=>{
+      const url=routeFor(el);
+      showToast('正在打开 WorkBuddy 对应页面…若浏览器弹出确认框，请点「打开 WorkBuddy」');
+      window.location.href=url;
+      // 若客户端未响应（协议未注册/被拦截），给出人工兜底提示
+      setTimeout(()=>{
+        if(!document.hidden) showToast('客户端没有响应？请手动切换到 WorkBuddy 窗口，按本案例步骤来');
+      },1800);
+    });
+  });
+</script>
+<div id="toast"></div>
+</body>
+</html>
